@@ -2,10 +2,25 @@ import React, { useState, useEffect } from "react";
 import { Menu, X } from "lucide-react";
 import { formatGoldPrice, formatGoldUpdate, useGoldRate } from "@/hooks/useGoldRate";
 
+const navigationLinks = [
+  { label: "Como funciona", href: "#como-funciona" },
+  { label: "Localização", href: "#localizacao" },
+  { label: "Nossa loja", href: "#loja" },
+  {
+    label: "WhatsApp",
+    href: "https://wa.me/5571999954384?text=Ol%C3%A1%2C%20gostaria%20de%20avaliar%20meu%20ouro.",
+    external: true,
+  },
+  { label: "Instagram", href: "https://www.instagram.com/ouro18kba/", external: true },
+] as const;
+
+const googleReviewsUrl =
+  "https://www.google.com/maps/search/?api=1&query=OURO+18K+BAHIA+Salvador+BA";
+
 const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const goldRate = useGoldRate();
+  const { rate: goldRate, isLoading: isGoldRateLoading, error: goldRateError } = useGoldRate();
   const ouncePrice = goldRate
     ? new Intl.NumberFormat("pt-BR", {
         style: "currency",
@@ -21,7 +36,7 @@ const Navbar = () => {
         goldRate.metalsUsd.platinum && `Platina ${new Intl.NumberFormat("pt-BR", { style: "currency", currency: "USD" }).format(goldRate.metalsUsd.platinum)}`,
         goldRate.metalsUsd.palladium && `Paládio ${new Intl.NumberFormat("pt-BR", { style: "currency", currency: "USD" }).format(goldRate.metalsUsd.palladium)}`,
         `Onça de ouro ${ouncePrice}`,
-        `Atualizado às ${formatGoldUpdate(goldRate.updatedAt)}`,
+        `Cotação de ${formatGoldUpdate(goldRate.updatedAt)}`,
       ].filter((item): item is string => Boolean(item)))
     : ["Atualizando a cotação do ouro"];
 
@@ -86,23 +101,35 @@ const Navbar = () => {
             </span>
           </div>
 
-          <div className="hidden items-center gap-5 lg:flex xl:gap-7">
-            <a href="#inicio" className="nav-animate-in nav-link-luxury" style={{ animationDelay: "80ms" }}>Início</a>
-            <a href="#sobre" className="nav-animate-in nav-link-luxury" style={{ animationDelay: "160ms" }}>Sobre nós</a>
-            <a href="#loja" className="nav-animate-in nav-link-luxury" style={{ animationDelay: "240ms" }}>A loja</a>
-            <a href="#servicos" className="nav-animate-in nav-link-luxury" style={{ animationDelay: "320ms" }}>Serviços</a>
-            <a href="#como-funciona" className="nav-animate-in nav-link-luxury" style={{ animationDelay: "400ms" }}>Como funciona</a>
-            <a href="#localizacao" className="nav-animate-in nav-link-luxury" style={{ animationDelay: "480ms" }}>Localização</a>
-            <a href="#contato" className="nav-animate-in group inline-flex items-center gap-2 rounded-full border border-[#f3d77e]/60 bg-gradient-to-r from-[#d4af37] to-[#f1cf65] px-5 py-2.5 text-sm font-medium text-[#211b0d] shadow-[0_8px_24px_rgba(212,175,55,0.18)] transition hover:-translate-y-0.5 hover:shadow-[0_10px_28px_rgba(212,175,55,0.28)]" style={{ animationDelay: "560ms" }}>
-              Contato <span className="transition-transform group-hover:translate-x-0.5">↗</span>
+          <div className="hidden items-center gap-4 xl:flex 2xl:gap-6">
+            {navigationLinks.map((link, index) => (
+              <a
+                key={link.label}
+                href={link.href}
+                target={link.external ? "_blank" : undefined}
+                rel={link.external ? "noopener noreferrer" : undefined}
+                className="nav-animate-in nav-link-luxury"
+                style={{ animationDelay: `${80 + index * 80}ms` }}
+              >
+                {link.label}{link.external && <span aria-hidden="true"> ↗</span>}
+              </a>
+            ))}
+            <a
+              href={googleReviewsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="nav-animate-in group inline-flex items-center gap-2 rounded-full border border-[#f3d77e]/60 bg-gradient-to-r from-[#d4af37] to-[#f1cf65] px-5 py-2.5 text-sm font-medium text-[#211b0d] shadow-[0_8px_24px_rgba(212,175,55,0.18)] transition hover:-translate-y-0.5 hover:shadow-[0_10px_28px_rgba(212,175,55,0.28)]"
+              style={{ animationDelay: "480ms" }}
+            >
+              Avaliações Google <span className="transition-transform group-hover:translate-x-0.5">↗</span>
             </a>
           </div>
 
           <button
             onClick={toggleMenu}
-            className="nav-animate-in z-50 rounded-full border border-[#d4af37]/35 p-2 text-[#ead28d] transition hover:bg-[#d4af37]/10 lg:hidden"
+            className="nav-animate-in z-50 grid h-11 w-11 place-items-center rounded-full border border-[#d4af37]/35 text-[#ead28d] transition hover:bg-[#d4af37]/10 xl:hidden"
             style={{ animationDelay: "80ms" }}
-            aria-label="Toggle menu"
+            aria-label={isMenuOpen ? "Fechar menu" : "Abrir menu"}
             aria-expanded={isMenuOpen}
           >
             {isMenuOpen ? <X size={22} /> : <Menu size={22} />}
@@ -118,7 +145,7 @@ const Navbar = () => {
               <div key={copy} className="market-ticker-group">
                 <span className="market-refresh-label">
                   <span className="market-live-dot" />
-                  Atualizando cotações
+                  {isGoldRateLoading ? "Atualizando cotações" : goldRateError && !goldRate ? "Cotação indisponível" : "Cotação diária"}
                 </span>
                 {tickerItems.map((item, index) => (
                   <React.Fragment key={`${copy}-${item}`}>
@@ -133,15 +160,29 @@ const Navbar = () => {
       </nav>
 
       {isMenuOpen && (
-        <div className="animated-gold-surface fixed inset-0 z-40 pt-32 lg:hidden">
+        <div className="animated-gold-surface fixed inset-0 z-40 overflow-y-auto pt-32 xl:hidden">
           <div className="mx-5 flex flex-col rounded-2xl border border-[#d4af37]/20 bg-white/[0.03] p-6">
-            <a href="#inicio" onClick={toggleMenu} className="border-b border-white/10 py-4 font-display text-xl font-normal text-stone-100">Início</a>
-            <a href="#sobre" onClick={toggleMenu} className="border-b border-white/10 py-4 font-display text-xl font-normal text-stone-100">Sobre nós</a>
-            <a href="#loja" onClick={toggleMenu} className="border-b border-white/10 py-4 font-display text-xl font-normal text-stone-100">A loja</a>
-            <a href="#servicos" onClick={toggleMenu} className="border-b border-white/10 py-4 font-display text-xl font-normal text-stone-100">Serviços</a>
-            <a href="#como-funciona" onClick={toggleMenu} className="border-b border-white/10 py-4 font-display text-xl font-normal text-stone-100">Como funciona</a>
-            <a href="#localizacao" onClick={toggleMenu} className="border-b border-white/10 py-4 font-display text-xl font-normal text-stone-100">Localização</a>
-            <a href="#contato" onClick={toggleMenu} className="mt-6 rounded-full bg-[#d4af37] px-5 py-3 text-center font-medium text-[#211b0d]">Falar conosco</a>
+            {navigationLinks.map((link) => (
+              <a
+                key={link.label}
+                href={link.href}
+                target={link.external ? "_blank" : undefined}
+                rel={link.external ? "noopener noreferrer" : undefined}
+                onClick={toggleMenu}
+                className="flex min-h-14 items-center justify-between border-b border-white/10 py-3 font-display text-xl font-normal text-stone-100"
+              >
+                {link.label}<span aria-hidden="true">{link.external ? "↗" : "→"}</span>
+              </a>
+            ))}
+            <a
+              href={googleReviewsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={toggleMenu}
+              className="mt-6 flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#d4af37] px-5 py-3 text-center font-medium text-[#211b0d]"
+            >
+              Avaliações Google <span aria-hidden="true">↗</span>
+            </a>
           </div>
         </div>
       )}

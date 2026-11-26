@@ -45,32 +45,53 @@ const getGoldRate = (data: MetalPriceResponse): GoldRate | null => {
 
 export const useGoldRate = () => {
   const [rate, setRate] = useState<GoldRate | null>(null);
+  const [isLoading, setIsLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
     let mounted = true;
 
     const loadRate = async () => {
+      if (mounted) setIsLoading(true);
       try {
-        const response = await fetch("/api/gold-rate", { headers: { Accept: "application/json" } });
-        if (!response.ok) return;
+        const response = await fetch(`/api/gold-rate?refresh=${Date.now()}`, {
+          cache: "no-store",
+          headers: { Accept: "application/json" },
+        });
+        if (!response.ok) throw new Error(`MetalpriceAPI respondeu com status ${response.status}`);
 
         const nextRate = getGoldRate(await response.json());
-        if (mounted && nextRate) setRate(nextRate);
-      } catch {
-        // The visual stays available even if the live rate cannot be loaded.
+        if (!nextRate) throw new Error("A resposta da MetalpriceAPI não trouxe uma cotação válida");
+
+        if (mounted) {
+          setRate(nextRate);
+          setError(null);
+        }
+      } catch (requestError) {
+        if (mounted) setError(requestError instanceof Error ? requestError.message : "Não foi possível carregar a cotação");
+      } finally {
+        if (mounted) setIsLoading(false);
       }
     };
 
     loadRate();
-    const interval = window.setInterval(loadRate, 10 * 60 * 1000);
+    const handleVisibility = () => {
+      if (document.visibilityState === "visible") loadRate();
+    };
+
+    const interval = window.setInterval(loadRate, 60 * 60 * 1000);
+    window.addEventListener("focus", loadRate);
+    document.addEventListener("visibilitychange", handleVisibility);
 
     return () => {
       mounted = false;
       window.clearInterval(interval);
+      window.removeEventListener("focus", loadRate);
+      document.removeEventListener("visibilitychange", handleVisibility);
     };
   }, []);
 
-  return rate;
+  return { rate, isLoading, error };
 };
 
 export const formatGoldPrice = (value: number) => new Intl.NumberFormat("pt-BR", {
@@ -80,6 +101,8 @@ export const formatGoldPrice = (value: number) => new Intl.NumberFormat("pt-BR",
 }).format(value);
 
 export const formatGoldUpdate = (updatedAt: Date) => new Intl.DateTimeFormat("pt-BR", {
+  day: "2-digit",
+  month: "2-digit",
   hour: "2-digit",
   minute: "2-digit",
   timeZone: "America/Sao_Paulo",

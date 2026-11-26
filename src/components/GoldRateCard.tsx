@@ -2,7 +2,7 @@ import React from "react";
 import { formatGoldPrice, formatGoldUpdate, useGoldRate } from "@/hooks/useGoldRate";
 
 const GoldRateCard = () => {
-  const rate = useGoldRate();
+  const { rate } = useGoldRate();
 
   if (!rate) return null;
 

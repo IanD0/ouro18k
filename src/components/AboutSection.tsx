@@ -20,7 +20,7 @@ const AboutSection = () => {
               Ouro 18K em Salvador
             </h2>
             <p className="text-lg text-gray-700 mb-4 leading-relaxed">
-              A <strong>OURO 18K BAHIA</strong> compra e vende ouro 18K em Salvador. Há mais de dez anos, atendemos quem quer entender o valor das próprias peças antes de negociar.
+              A <strong>OURO 18K BAHIA</strong> compra ouro 18K em Salvador. Há mais de dez anos, atendemos quem quer entender o valor das próprias peças antes de negociar.
             </p>
             <p className="text-lg text-gray-700 mb-6 leading-relaxed">
               Fazemos a pesagem e a análise de cada peça com equipamentos próprios. Você acompanha a avaliação e recebe uma proposta antes de decidir.

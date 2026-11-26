@@ -35,7 +35,7 @@ const Footer = () => {
               </div>
             </div>
             <p className="max-w-xs text-sm leading-relaxed text-stone-400">
-              Compra, venda e avaliação de ouro 18K em Salvador, com atendimento reservado.
+              Compra e avaliação de ouro 18K em Salvador, com atendimento reservado.
             </p>
           </div>
 
@@ -59,7 +59,11 @@ const Footer = () => {
               </li>
               <li className="flex items-start gap-3 text-sm text-stone-400">
                 <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full border border-[#d4af37]/25 bg-[#d4af37]/10"><MapPin className="h-4 w-4 text-[#dfc77c]" /></span>
-                <span className="leading-relaxed">Av. Tancredo Neves, 909<br />Edifício André Guimarães Business Center<br />Salvador - BA</span>
+                <span className="leading-relaxed"><strong className="font-medium text-stone-200">Tancredo Neves</strong><br />Av. Tancredo Neves, 909<br />André Guimarães Business Center</span>
+              </li>
+              <li className="flex items-start gap-3 text-sm text-stone-400">
+                <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full border border-[#d4af37]/25 bg-[#d4af37]/10"><MapPin className="h-4 w-4 text-[#dfc77c]" /></span>
+                <span className="leading-relaxed"><strong className="font-medium text-stone-200">Barra</strong><br />Empresarial Victoria Center<br />Loja 53, térreo<br />Em frente ao Shopping Barra</span>
               </li>
             </ul>
           </div>
@@ -69,9 +73,9 @@ const Footer = () => {
             <ul className="text-sm text-stone-400">
               <li className="flex items-start gap-3">
                 <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full border border-[#d4af37]/25 bg-[#d4af37]/10"><Clock className="h-4 w-4 text-[#dfc77c]" /></span>
-                <div className="space-y-1 leading-relaxed">
-                  <p>Segunda a sexta<br /><span className="text-stone-200">09h às 18h</span></p>
-                  <p>Sábado<br /><span className="text-stone-200">09h às 13h</span></p>
+                <div className="space-y-3 leading-relaxed">
+                  <p><strong className="font-medium text-stone-200">Tancredo Neves</strong><br />Seg. a sex.: 09h às 18h<br />Sábado: 09h às 13h</p>
+                  <p><strong className="font-medium text-stone-200">Barra</strong><br />Seg. a sex.: 09h às 17h<br />Sábado: 09h às 12h</p>
                   <p>Domingo: fechado</p>
                 </div>
               </li>
@@ -83,7 +87,10 @@ const Footer = () => {
           <p className="text-xs text-stone-500">
             © {new Date().getFullYear()} OURO 18K BAHIA. Todos os direitos reservados.
           </p>
-          <a href="#inicio" className="text-xs font-medium uppercase tracking-[0.14em] text-[#dabe68] transition-colors hover:text-white">Voltar ao início ↑</a>
+          <div className="flex flex-wrap items-center justify-center gap-4 sm:justify-end">
+            <a href="https://metalpriceapi.com" target="_blank" rel="noopener noreferrer" className="text-xs text-stone-500 transition-colors hover:text-[#dabe68]">Cotações: MetalpriceAPI</a>
+            <a href="#inicio" className="text-xs font-medium uppercase tracking-[0.14em] text-[#dabe68] transition-colors hover:text-white">Voltar ao início ↑</a>
+          </div>
         </div>
       </div>
     </footer>

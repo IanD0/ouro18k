@@ -10,7 +10,7 @@ const GoldMarketSection = () => {
   const sectionRef = useRef<HTMLElement>(null);
   const orbitRef = useRef<HTMLDivElement>(null);
   const glowRef = useRef<HTMLDivElement>(null);
-  const rate = useGoldRate();
+  const { rate } = useGoldRate();
 
   useEffect(() => {
     const context = gsap.context(() => {

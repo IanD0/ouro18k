@@ -36,7 +36,7 @@ const Hero = () => {
             </h1>
             
             <p data-hero-copy className="text-lg sm:text-xl text-gray-300 leading-relaxed mb-8 max-w-xl mx-auto lg:mx-0">
-              Compra e venda de ouro 18K em Salvador, com avaliação gratuita e pagamento na hora.
+              Compramos ouro 18K em Salvador, com avaliação gratuita e pagamento na hora.
             </p>
 
             <div data-hero-copy className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
