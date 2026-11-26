@@ -88,7 +88,6 @@ const Footer = () => {
             © {new Date().getFullYear()} OURO 18K BAHIA. Todos os direitos reservados.
           </p>
           <div className="flex flex-wrap items-center justify-center gap-4 sm:justify-end">
-            <a href="https://metalpriceapi.com" target="_blank" rel="noopener noreferrer" className="text-xs text-stone-500 transition-colors hover:text-[#dabe68]">Cotações: MetalpriceAPI</a>
             <a href="#inicio" className="text-xs font-medium uppercase tracking-[0.14em] text-[#dabe68] transition-colors hover:text-white">Voltar ao início ↑</a>
           </div>
         </div>

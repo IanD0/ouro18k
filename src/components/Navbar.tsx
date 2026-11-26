@@ -1,6 +1,5 @@
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import { Menu, X } from "lucide-react";
-import { formatGoldPrice, formatGoldUpdate, useGoldRate } from "@/hooks/useGoldRate";
 
 const navigationLinks = [
   { label: "Como funciona", href: "#como-funciona" },
@@ -20,26 +19,6 @@ const googleReviewsUrl =
 const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const { rate: goldRate, isLoading: isGoldRateLoading, error: goldRateError } = useGoldRate();
-  const ouncePrice = goldRate
-    ? new Intl.NumberFormat("pt-BR", {
-        style: "currency",
-        currency: "BRL",
-        maximumFractionDigits: 0,
-      }).format(goldRate.value * 31.1034768)
-    : null;
-
-  const tickerItems = goldRate
-    ? ([
-        `Ouro ${formatGoldPrice(goldRate.value)} / g`,
-        goldRate.metalsUsd.silver && `Prata ${new Intl.NumberFormat("pt-BR", { style: "currency", currency: "USD" }).format(goldRate.metalsUsd.silver)}`,
-        goldRate.metalsUsd.platinum && `Platina ${new Intl.NumberFormat("pt-BR", { style: "currency", currency: "USD" }).format(goldRate.metalsUsd.platinum)}`,
-        goldRate.metalsUsd.palladium && `Paládio ${new Intl.NumberFormat("pt-BR", { style: "currency", currency: "USD" }).format(goldRate.metalsUsd.palladium)}`,
-        `Onça de ouro ${ouncePrice}`,
-        `Cotação de ${formatGoldUpdate(goldRate.updatedAt)}`,
-      ].filter((item): item is string => Boolean(item)))
-    : ["Atualizando a cotação do ouro"];
-
 
   useEffect(() => {
     const handleScroll = () => {
@@ -136,27 +115,6 @@ const Navbar = () => {
           </button>
         </div>
 
-        <div
-          className="market-ticker h-9 overflow-hidden border-t border-white/[0.07] text-[0.66rem] font-normal tracking-[0.04em] text-stone-300 sm:text-[0.7rem]"
-          aria-label={tickerItems.join(". ")}
-        >
-          <div className="market-ticker-track h-full" aria-hidden="true">
-            {[0, 1].map((copy) => (
-              <div key={copy} className="market-ticker-group">
-                <span className="market-refresh-label">
-                  <span className="market-live-dot" />
-                  {isGoldRateLoading ? "Atualizando cotações" : goldRateError && !goldRate ? "Cotação indisponível" : "Cotação diária"}
-                </span>
-                {tickerItems.map((item, index) => (
-                  <React.Fragment key={`${copy}-${item}`}>
-                    <span className={index === 0 ? "text-[#e7ca75]" : "text-stone-300"}>{item}</span>
-                    <span className="h-1 w-1 rounded-full bg-[#d4af37] shadow-[0_0_8px_rgba(212,175,55,0.85)]" />
-                  </React.Fragment>
-                ))}
-              </div>
-            ))}
-          </div>
-        </div>
       </nav>
 
       {isMenuOpen && (
